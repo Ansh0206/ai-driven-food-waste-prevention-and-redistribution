@@ -1,0 +1,9 @@
+streamlit>=1.38
+pandas>=2.2
+openpyxl>=3.1
+numpy>=1.26
+scikit-learn>=1.5
+matplotlib>=3.8
+scipy>=1.13
+pulp[cbc]>=4.0
+xgboost>=2.1

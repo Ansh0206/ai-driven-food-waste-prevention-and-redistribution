@@ -1,0 +1,241 @@
+date,Target,Target label,Model,Selected by validation,Actual,Predicted,Unit
+2025-03-11,DINERS,Diners per school day,Historical mean baseline,False,390.0,405.1666666666667,people
+2025-03-12,DINERS,Diners per school day,Historical mean baseline,False,388.0,405.1666666666667,people
+2025-03-13,DINERS,Diners per school day,Historical mean baseline,False,494.0,405.1666666666667,people
+2025-03-14,DINERS,Diners per school day,Historical mean baseline,False,348.0,405.1666666666667,people
+2025-03-17,DINERS,Diners per school day,Historical mean baseline,False,340.0,405.1666666666667,people
+2025-03-18,DINERS,Diners per school day,Historical mean baseline,False,394.0,405.1666666666667,people
+2025-03-19,DINERS,Diners per school day,Historical mean baseline,False,439.0,405.1666666666667,people
+2025-03-20,DINERS,Diners per school day,Historical mean baseline,False,407.0,405.1666666666667,people
+2025-03-21,DINERS,Diners per school day,Historical mean baseline,False,424.0,405.1666666666667,people
+2025-03-24,DINERS,Diners per school day,Historical mean baseline,False,361.0,405.1666666666667,people
+2025-03-25,DINERS,Diners per school day,Historical mean baseline,False,342.0,405.1666666666667,people
+2025-03-26,DINERS,Diners per school day,Historical mean baseline,False,388.0,405.1666666666667,people
+2025-03-27,DINERS,Diners per school day,Historical mean baseline,False,393.0,405.1666666666667,people
+2025-03-28,DINERS,Diners per school day,Historical mean baseline,False,423.0,405.1666666666667,people
+2025-03-31,DINERS,Diners per school day,Historical mean baseline,False,318.0,405.1666666666667,people
+2025-04-01,DINERS,Diners per school day,Historical mean baseline,False,381.0,405.1666666666667,people
+2025-04-02,DINERS,Diners per school day,Historical mean baseline,False,315.0,405.1666666666667,people
+2025-04-03,DINERS,Diners per school day,Historical mean baseline,False,353.0,405.1666666666667,people
+2025-04-04,DINERS,Diners per school day,Historical mean baseline,False,450.0,405.1666666666667,people
+2025-04-07,DINERS,Diners per school day,Historical mean baseline,False,277.0,405.1666666666667,people
+2025-04-08,DINERS,Diners per school day,Historical mean baseline,False,350.0,405.1666666666667,people
+2025-04-09,DINERS,Diners per school day,Historical mean baseline,False,326.0,405.1666666666667,people
+2025-04-10,DINERS,Diners per school day,Historical mean baseline,False,363.0,405.1666666666667,people
+2025-04-11,DINERS,Diners per school day,Historical mean baseline,False,371.0,405.1666666666667,people
+2025-03-11,DINERS,Diners per school day,Last-7-service mean baseline,False,390.0,400.57142857142856,people
+2025-03-12,DINERS,Diners per school day,Last-7-service mean baseline,False,388.0,400.57142857142856,people
+2025-03-13,DINERS,Diners per school day,Last-7-service mean baseline,False,494.0,400.57142857142856,people
+2025-03-14,DINERS,Diners per school day,Last-7-service mean baseline,False,348.0,400.57142857142856,people
+2025-03-17,DINERS,Diners per school day,Last-7-service mean baseline,False,340.0,400.57142857142856,people
+2025-03-18,DINERS,Diners per school day,Last-7-service mean baseline,False,394.0,400.57142857142856,people
+2025-03-19,DINERS,Diners per school day,Last-7-service mean baseline,False,439.0,400.57142857142856,people
+2025-03-20,DINERS,Diners per school day,Last-7-service mean baseline,False,407.0,400.57142857142856,people
+2025-03-21,DINERS,Diners per school day,Last-7-service mean baseline,False,424.0,400.57142857142856,people
+2025-03-24,DINERS,Diners per school day,Last-7-service mean baseline,False,361.0,400.57142857142856,people
+2025-03-25,DINERS,Diners per school day,Last-7-service mean baseline,False,342.0,400.57142857142856,people
+2025-03-26,DINERS,Diners per school day,Last-7-service mean baseline,False,388.0,400.57142857142856,people
+2025-03-27,DINERS,Diners per school day,Last-7-service mean baseline,False,393.0,400.57142857142856,people
+2025-03-28,DINERS,Diners per school day,Last-7-service mean baseline,False,423.0,400.57142857142856,people
+2025-03-31,DINERS,Diners per school day,Last-7-service mean baseline,False,318.0,400.57142857142856,people
+2025-04-01,DINERS,Diners per school day,Last-7-service mean baseline,False,381.0,400.57142857142856,people
+2025-04-02,DINERS,Diners per school day,Last-7-service mean baseline,False,315.0,400.57142857142856,people
+2025-04-03,DINERS,Diners per school day,Last-7-service mean baseline,False,353.0,400.57142857142856,people
+2025-04-04,DINERS,Diners per school day,Last-7-service mean baseline,False,450.0,400.57142857142856,people
+2025-04-07,DINERS,Diners per school day,Last-7-service mean baseline,False,277.0,400.57142857142856,people
+2025-04-08,DINERS,Diners per school day,Last-7-service mean baseline,False,350.0,400.57142857142856,people
+2025-04-09,DINERS,Diners per school day,Last-7-service mean baseline,False,326.0,400.57142857142856,people
+2025-04-10,DINERS,Diners per school day,Last-7-service mean baseline,False,363.0,400.57142857142856,people
+2025-04-11,DINERS,Diners per school day,Last-7-service mean baseline,False,371.0,400.57142857142856,people
+2025-03-11,DINERS,Diners per school day,Linear regression,True,390.0,394.0923550553529,people
+2025-03-12,DINERS,Diners per school day,Linear regression,True,388.0,373.7041550926663,people
+2025-03-13,DINERS,Diners per school day,Linear regression,True,494.0,411.0923669799637,people
+2025-03-14,DINERS,Diners per school day,Linear regression,True,348.0,314.8910616166721,people
+2025-03-17,DINERS,Diners per school day,Linear regression,True,340.0,329.5373432843853,people
+2025-03-18,DINERS,Diners per school day,Linear regression,True,394.0,351.4256161979194,people
+2025-03-19,DINERS,Diners per school day,Linear regression,True,439.0,425.92621346712053,people
+2025-03-20,DINERS,Diners per school day,Linear regression,True,407.0,378.0832864113969,people
+2025-03-21,DINERS,Diners per school day,Linear regression,True,424.0,377.3991128873907,people
+2025-03-24,DINERS,Diners per school day,Linear regression,True,361.0,364.1736046532326,people
+2025-03-25,DINERS,Diners per school day,Linear regression,True,342.0,344.8083192841496,people
+2025-03-26,DINERS,Diners per school day,Linear regression,True,388.0,361.9495235011258,people
+2025-03-27,DINERS,Diners per school day,Linear regression,True,393.0,385.1388680740296,people
+2025-03-28,DINERS,Diners per school day,Linear regression,True,423.0,409.62391138748217,people
+2025-03-31,DINERS,Diners per school day,Linear regression,True,318.0,395.48852562917534,people
+2025-04-01,DINERS,Diners per school day,Linear regression,True,381.0,405.51485053189407,people
+2025-04-02,DINERS,Diners per school day,Linear regression,True,315.0,432.13061078003693,people
+2025-04-03,DINERS,Diners per school day,Linear regression,True,353.0,417.9144748614024,people
+2025-04-04,DINERS,Diners per school day,Linear regression,True,450.0,470.3256905051163,people
+2025-04-07,DINERS,Diners per school day,Linear regression,True,277.0,374.5367512144896,people
+2025-04-08,DINERS,Diners per school day,Linear regression,True,350.0,410.53103026828404,people
+2025-04-09,DINERS,Diners per school day,Linear regression,True,326.0,378.28468188761235,people
+2025-04-10,DINERS,Diners per school day,Linear regression,True,363.0,422.3377938307819,people
+2025-04-11,DINERS,Diners per school day,Linear regression,True,371.0,412.9438022185541,people
+2025-03-11,DINERS,Diners per school day,Random forest,False,390.0,384.5629366029393,people
+2025-03-12,DINERS,Diners per school day,Random forest,False,388.0,386.224825325328,people
+2025-03-13,DINERS,Diners per school day,Random forest,False,494.0,386.33853641423906,people
+2025-03-14,DINERS,Diners per school day,Random forest,False,348.0,387.42101687266967,people
+2025-03-17,DINERS,Diners per school day,Random forest,False,340.0,375.66277252812523,people
+2025-03-18,DINERS,Diners per school day,Random forest,False,394.0,384.156860290363,people
+2025-03-19,DINERS,Diners per school day,Random forest,False,439.0,392.39674722565,people
+2025-03-20,DINERS,Diners per school day,Random forest,False,407.0,386.33853641423906,people
+2025-03-21,DINERS,Diners per school day,Random forest,False,424.0,393.7244976807505,people
+2025-03-24,DINERS,Diners per school day,Random forest,False,361.0,378.2634838556865,people
+2025-03-25,DINERS,Diners per school day,Random forest,False,342.0,376.822188262391,people
+2025-03-26,DINERS,Diners per school day,Random forest,False,388.0,386.1371110396137,people
+2025-03-27,DINERS,Diners per school day,Random forest,False,393.0,386.33853641423906,people
+2025-03-28,DINERS,Diners per school day,Random forest,False,423.0,394.0469370746899,people
+2025-03-31,DINERS,Diners per school day,Random forest,False,318.0,378.3930838556865,people
+2025-04-01,DINERS,Diners per school day,Random forest,False,381.0,384.60737873858153,people
+2025-04-02,DINERS,Diners per school day,Random forest,False,315.0,386.8678785720814,people
+2025-04-03,DINERS,Diners per school day,Random forest,False,353.0,386.4213785498813,people
+2025-04-04,DINERS,Diners per school day,Random forest,False,450.0,399.16793317858605,people
+2025-04-07,DINERS,Diners per school day,Random forest,False,277.0,378.4239545627573,people
+2025-04-08,DINERS,Diners per school day,Random forest,False,350.0,384.74437873858153,people
+2025-04-09,DINERS,Diners per school day,Random forest,False,326.0,386.21818174668454,people
+2025-04-10,DINERS,Diners per school day,Random forest,False,363.0,386.4213785498813,people
+2025-04-11,DINERS,Diners per school day,Random forest,False,371.0,394.06271254366544,people
+2025-03-11,DINERS,Diners per school day,XGBoost,False,390.0,386.1591796875,people
+2025-03-12,DINERS,Diners per school day,XGBoost,False,388.0,387.9136962890625,people
+2025-03-13,DINERS,Diners per school day,XGBoost,False,494.0,394.2265625,people
+2025-03-14,DINERS,Diners per school day,XGBoost,False,348.0,350.2283935546875,people
+2025-03-17,DINERS,Diners per school day,XGBoost,False,340.0,357.3864440917969,people
+2025-03-18,DINERS,Diners per school day,XGBoost,False,394.0,376.0414733886719,people
+2025-03-19,DINERS,Diners per school day,XGBoost,False,439.0,416.52227783203125,people
+2025-03-20,DINERS,Diners per school day,XGBoost,False,407.0,388.97412109375,people
+2025-03-21,DINERS,Diners per school day,XGBoost,False,424.0,392.58636474609375,people
+2025-03-24,DINERS,Diners per school day,XGBoost,False,361.0,383.95013427734375,people
+2025-03-25,DINERS,Diners per school day,XGBoost,False,342.0,368.6520080566406,people
+2025-03-26,DINERS,Diners per school day,XGBoost,False,388.0,383.1294250488281,people
+2025-03-27,DINERS,Diners per school day,XGBoost,False,393.0,388.97412109375,people
+2025-03-28,DINERS,Diners per school day,XGBoost,False,423.0,395.1094970703125,people
+2025-03-31,DINERS,Diners per school day,XGBoost,False,318.0,384.76812744140625,people
+2025-04-01,DINERS,Diners per school day,XGBoost,False,381.0,386.1591796875,people
+2025-04-02,DINERS,Diners per school day,XGBoost,False,315.0,390.24957275390625,people
+2025-04-03,DINERS,Diners per school day,XGBoost,False,353.0,388.97412109375,people
+2025-04-04,DINERS,Diners per school day,XGBoost,False,450.0,430.1392517089844,people
+2025-04-07,DINERS,Diners per school day,XGBoost,False,277.0,383.95013427734375,people
+2025-04-08,DINERS,Diners per school day,XGBoost,False,350.0,386.1591796875,people
+2025-04-09,DINERS,Diners per school day,XGBoost,False,326.0,387.9136962890625,people
+2025-04-10,DINERS,Diners per school day,XGBoost,False,363.0,388.97412109375,people
+2025-04-11,DINERS,Diners per school day,XGBoost,False,371.0,392.58636474609375,people
+2025-03-11,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,16.21794871794872,23.924337105005243,g per diner
+2025-03-12,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,18.108247422680414,23.924337105005243,g per diner
+2025-03-13,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,16.56072874493927,23.924337105005243,g per diner
+2025-03-14,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,25.25862068965517,23.924337105005243,g per diner
+2025-03-17,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,8.250034655376933,23.924337105005243,g per diner
+2025-03-18,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,18.720812182741117,23.924337105005243,g per diner
+2025-03-19,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,21.079726651480637,23.924337105005243,g per diner
+2025-03-20,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,12.15970515970516,23.924337105005243,g per diner
+2025-03-21,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,22.441037735849058,23.924337105005243,g per diner
+2025-03-24,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,38.14404432132964,23.924337105005243,g per diner
+2025-03-25,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,14.25438596491228,23.924337105005243,g per diner
+2025-03-26,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,13.422680412371134,23.924337105005243,g per diner
+2025-03-27,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,17.70737913486005,23.924337105005243,g per diner
+2025-03-28,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,15.099290780141844,23.924337105005243,g per diner
+2025-03-31,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,29.10377358490566,23.924337105005243,g per diner
+2025-04-01,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,16.38057742782152,23.924337105005243,g per diner
+2025-04-02,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,14.82857142857143,23.924337105005243,g per diner
+2025-04-03,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,11.24929178470255,23.924337105005243,g per diner
+2025-04-04,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,15.515555555555556,23.924337105005243,g per diner
+2025-04-07,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,24.37184115523466,23.924337105005243,g per diner
+2025-04-08,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,15.502857142857144,23.924337105005243,g per diner
+2025-04-09,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,25.736196319018404,23.924337105005243,g per diner
+2025-04-10,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,22.267217630853995,23.924337105005243,g per diner
+2025-04-11,PW_g_per_diner,Plate waste per diner,Historical mean baseline,False,8.323450134770889,23.924337105005243,g per diner
+2025-03-11,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,16.21794871794872,20.05479726598082,g per diner
+2025-03-12,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,18.108247422680414,20.05479726598082,g per diner
+2025-03-13,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,16.56072874493927,20.05479726598082,g per diner
+2025-03-14,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,25.25862068965517,20.05479726598082,g per diner
+2025-03-17,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,8.250034655376933,20.05479726598082,g per diner
+2025-03-18,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,18.720812182741117,20.05479726598082,g per diner
+2025-03-19,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,21.079726651480637,20.05479726598082,g per diner
+2025-03-20,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,12.15970515970516,20.05479726598082,g per diner
+2025-03-21,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,22.441037735849058,20.05479726598082,g per diner
+2025-03-24,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,38.14404432132964,20.05479726598082,g per diner
+2025-03-25,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,14.25438596491228,20.05479726598082,g per diner
+2025-03-26,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,13.422680412371134,20.05479726598082,g per diner
+2025-03-27,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,17.70737913486005,20.05479726598082,g per diner
+2025-03-28,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,15.099290780141844,20.05479726598082,g per diner
+2025-03-31,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,29.10377358490566,20.05479726598082,g per diner
+2025-04-01,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,16.38057742782152,20.05479726598082,g per diner
+2025-04-02,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,14.82857142857143,20.05479726598082,g per diner
+2025-04-03,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,11.24929178470255,20.05479726598082,g per diner
+2025-04-04,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,15.515555555555556,20.05479726598082,g per diner
+2025-04-07,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,24.37184115523466,20.05479726598082,g per diner
+2025-04-08,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,15.502857142857144,20.05479726598082,g per diner
+2025-04-09,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,25.736196319018404,20.05479726598082,g per diner
+2025-04-10,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,22.267217630853995,20.05479726598082,g per diner
+2025-04-11,PW_g_per_diner,Plate waste per diner,Last-7-service mean baseline,False,8.323450134770889,20.05479726598082,g per diner
+2025-03-11,PW_g_per_diner,Plate waste per diner,Linear regression,False,16.21794871794872,17.322575030044675,g per diner
+2025-03-12,PW_g_per_diner,Plate waste per diner,Linear regression,False,18.108247422680414,21.27420843343145,g per diner
+2025-03-13,PW_g_per_diner,Plate waste per diner,Linear regression,False,16.56072874493927,22.082194153172466,g per diner
+2025-03-14,PW_g_per_diner,Plate waste per diner,Linear regression,False,25.25862068965517,33.61502711000681,g per diner
+2025-03-17,PW_g_per_diner,Plate waste per diner,Linear regression,False,8.250034655376933,38.4118147476174,g per diner
+2025-03-18,PW_g_per_diner,Plate waste per diner,Linear regression,False,18.720812182741117,19.202699409252567,g per diner
+2025-03-19,PW_g_per_diner,Plate waste per diner,Linear regression,False,21.079726651480637,20.80272264831237,g per diner
+2025-03-20,PW_g_per_diner,Plate waste per diner,Linear regression,False,12.15970515970516,17.57828968708551,g per diner
+2025-03-21,PW_g_per_diner,Plate waste per diner,Linear regression,False,22.441037735849058,26.981086754603602,g per diner
+2025-03-24,PW_g_per_diner,Plate waste per diner,Linear regression,False,38.14404432132964,40.047595986417825,g per diner
+2025-03-25,PW_g_per_diner,Plate waste per diner,Linear regression,False,14.25438596491228,12.386930122492895,g per diner
+2025-03-26,PW_g_per_diner,Plate waste per diner,Linear regression,False,13.422680412371134,17.403551035010306,g per diner
+2025-03-27,PW_g_per_diner,Plate waste per diner,Linear regression,False,17.70737913486005,17.326965577274223,g per diner
+2025-03-28,PW_g_per_diner,Plate waste per diner,Linear regression,False,15.099290780141844,17.183178985265755,g per diner
+2025-03-31,PW_g_per_diner,Plate waste per diner,Linear regression,False,29.10377358490566,23.57494194998423,g per diner
+2025-04-01,PW_g_per_diner,Plate waste per diner,Linear regression,False,16.38057742782152,13.757076295699605,g per diner
+2025-04-02,PW_g_per_diner,Plate waste per diner,Linear regression,False,14.82857142857143,13.541186138337599,g per diner
+2025-04-03,PW_g_per_diner,Plate waste per diner,Linear regression,False,11.24929178470255,18.478088774105217,g per diner
+2025-04-04,PW_g_per_diner,Plate waste per diner,Linear regression,False,15.515555555555556,16.53714623879128,g per diner
+2025-04-07,PW_g_per_diner,Plate waste per diner,Linear regression,False,24.37184115523466,18.862299407620714,g per diner
+2025-04-08,PW_g_per_diner,Plate waste per diner,Linear regression,False,15.502857142857144,13.611709122571407,g per diner
+2025-04-09,PW_g_per_diner,Plate waste per diner,Linear regression,False,25.736196319018404,17.92645141339073,g per diner
+2025-04-10,PW_g_per_diner,Plate waste per diner,Linear regression,False,22.267217630853995,19.637194752383127,g per diner
+2025-04-11,PW_g_per_diner,Plate waste per diner,Linear regression,False,8.323450134770889,10.764699488382067,g per diner
+2025-03-11,PW_g_per_diner,Plate waste per diner,Random forest,False,16.21794871794872,19.601060485012106,g per diner
+2025-03-12,PW_g_per_diner,Plate waste per diner,Random forest,False,18.108247422680414,20.86400779876352,g per diner
+2025-03-13,PW_g_per_diner,Plate waste per diner,Random forest,False,16.56072874493927,20.422276738614567,g per diner
+2025-03-14,PW_g_per_diner,Plate waste per diner,Random forest,False,25.25862068965517,26.20193564599627,g per diner
+2025-03-17,PW_g_per_diner,Plate waste per diner,Random forest,False,8.250034655376933,31.45827734862166,g per diner
+2025-03-18,PW_g_per_diner,Plate waste per diner,Random forest,False,18.720812182741117,19.904249178114434,g per diner
+2025-03-19,PW_g_per_diner,Plate waste per diner,Random forest,False,21.079726651480637,20.88998333456244,g per diner
+2025-03-20,PW_g_per_diner,Plate waste per diner,Random forest,False,12.15970515970516,20.276081330639407,g per diner
+2025-03-21,PW_g_per_diner,Plate waste per diner,Random forest,False,22.441037735849058,22.743116519152895,g per diner
+2025-03-24,PW_g_per_diner,Plate waste per diner,Random forest,False,38.14404432132964,35.812027104965274,g per diner
+2025-03-25,PW_g_per_diner,Plate waste per diner,Random forest,False,14.25438596491228,17.039953783220888,g per diner
+2025-03-26,PW_g_per_diner,Plate waste per diner,Random forest,False,13.422680412371134,20.798078234891552,g per diner
+2025-03-27,PW_g_per_diner,Plate waste per diner,Random forest,False,17.70737913486005,20.309570502437758,g per diner
+2025-03-28,PW_g_per_diner,Plate waste per diner,Random forest,False,15.099290780141844,20.384673777903583,g per diner
+2025-03-31,PW_g_per_diner,Plate waste per diner,Random forest,False,29.10377358490566,27.067017040875047,g per diner
+2025-04-01,PW_g_per_diner,Plate waste per diner,Random forest,False,16.38057742782152,19.646420978944903,g per diner
+2025-04-02,PW_g_per_diner,Plate waste per diner,Random forest,False,14.82857142857143,20.642478586065998,g per diner
+2025-04-03,PW_g_per_diner,Plate waste per diner,Random forest,False,11.24929178470255,20.871975475464414,g per diner
+2025-04-04,PW_g_per_diner,Plate waste per diner,Random forest,False,15.515555555555556,20.626865917110788,g per diner
+2025-04-07,PW_g_per_diner,Plate waste per diner,Random forest,False,24.37184115523466,27.053527484657156,g per diner
+2025-04-08,PW_g_per_diner,Plate waste per diner,Random forest,False,15.502857142857144,19.599061962061036,g per diner
+2025-04-09,PW_g_per_diner,Plate waste per diner,Random forest,False,25.736196319018404,20.80075495207344,g per diner
+2025-04-10,PW_g_per_diner,Plate waste per diner,Random forest,False,22.267217630853995,20.85793946515672,g per diner
+2025-04-11,PW_g_per_diner,Plate waste per diner,Random forest,False,8.323450134770889,19.808805220604476,g per diner
+2025-03-11,PW_g_per_diner,Plate waste per diner,XGBoost,True,16.21794871794872,19.814363479614258,g per diner
+2025-03-12,PW_g_per_diner,Plate waste per diner,XGBoost,True,18.108247422680414,20.88797950744629,g per diner
+2025-03-13,PW_g_per_diner,Plate waste per diner,XGBoost,True,16.56072874493927,20.88797950744629,g per diner
+2025-03-14,PW_g_per_diner,Plate waste per diner,XGBoost,True,25.25862068965517,30.845781326293945,g per diner
+2025-03-17,PW_g_per_diner,Plate waste per diner,XGBoost,True,8.250034655376933,34.15467834472656,g per diner
+2025-03-18,PW_g_per_diner,Plate waste per diner,XGBoost,True,18.720812182741117,19.921310424804688,g per diner
+2025-03-19,PW_g_per_diner,Plate waste per diner,XGBoost,True,21.079726651480637,20.88797950744629,g per diner
+2025-03-20,PW_g_per_diner,Plate waste per diner,XGBoost,True,12.15970515970516,20.628244400024414,g per diner
+2025-03-21,PW_g_per_diner,Plate waste per diner,XGBoost,True,22.441037735849058,24.18915557861328,g per diner
+2025-03-24,PW_g_per_diner,Plate waste per diner,XGBoost,True,38.14404432132964,36.665977478027344,g per diner
+2025-03-25,PW_g_per_diner,Plate waste per diner,XGBoost,True,14.25438596491228,17.7722225189209,g per diner
+2025-03-26,PW_g_per_diner,Plate waste per diner,XGBoost,True,13.422680412371134,20.88797950744629,g per diner
+2025-03-27,PW_g_per_diner,Plate waste per diner,XGBoost,True,17.70737913486005,20.88797950744629,g per diner
+2025-03-28,PW_g_per_diner,Plate waste per diner,XGBoost,True,15.099290780141844,21.04042625427246,g per diner
+2025-03-31,PW_g_per_diner,Plate waste per diner,XGBoost,True,29.10377358490566,24.63971710205078,g per diner
+2025-04-01,PW_g_per_diner,Plate waste per diner,XGBoost,True,16.38057742782152,19.91261100769043,g per diner
+2025-04-02,PW_g_per_diner,Plate waste per diner,XGBoost,True,14.82857142857143,20.757999420166016,g per diner
+2025-04-03,PW_g_per_diner,Plate waste per diner,XGBoost,True,11.24929178470255,21.55389404296875,g per diner
+2025-04-04,PW_g_per_diner,Plate waste per diner,XGBoost,True,15.515555555555556,21.04042625427246,g per diner
+2025-04-07,PW_g_per_diner,Plate waste per diner,XGBoost,True,24.37184115523466,24.31788444519043,g per diner
+2025-04-08,PW_g_per_diner,Plate waste per diner,XGBoost,True,15.502857142857144,19.814363479614258,g per diner
+2025-04-09,PW_g_per_diner,Plate waste per diner,XGBoost,True,25.736196319018404,20.88797950744629,g per diner
+2025-04-10,PW_g_per_diner,Plate waste per diner,XGBoost,True,22.267217630853995,22.02648162841797,g per diner
+2025-04-11,PW_g_per_diner,Plate waste per diner,XGBoost,True,8.323450134770889,19.053325653076172,g per diner

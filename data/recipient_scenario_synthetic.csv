@@ -1,0 +1,5 @@
+recipient_name,need,capacity,distance_km,data_label
+Community kitchen,90,95,2.4,SIMULATED
+Student support centre,75,70,1.2,SIMULATED
+Local shelter,80,85,4.1,SIMULATED
+Neighbourhood pantry,65,60,3.0,SIMULATED
