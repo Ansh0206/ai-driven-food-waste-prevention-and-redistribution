@@ -98,7 +98,7 @@ def _dataset_from_sidebar():
                 st.error(f"This file could not be loaded: {exc}")
                 st.stop()
         st.markdown("---")
-        pages = ["Overview", "Demand forecast", "Kitchen plan", "Public benchmark results", "Surplus & safety", "Redistribution", "Data & quality", "Agent orchestration"]
+        pages = ["Overview", "Agent orchestration", "Demand forecast", "Kitchen plan", "Public benchmark results", "Surplus & safety", "Redistribution", "Data & quality"]
         page = st.radio("WORKSPACE", pages, index=pages.index("Public benchmark results"), label_visibility="visible")
     return frame, source, page
 
