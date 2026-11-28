@@ -98,7 +98,8 @@ def _dataset_from_sidebar():
                 st.error(f"This file could not be loaded: {exc}")
                 st.stop()
         st.markdown("---")
-        page = st.radio("WORKSPACE", ["Overview", "Demand forecast", "Kitchen plan", "Public benchmark results", "Surplus & safety", "Redistribution", "Data & quality"], index=3, label_visibility="visible")
+        pages = ["Overview", "Demand forecast", "Kitchen plan", "Public benchmark results", "Surplus & safety", "Redistribution", "Data & quality", "Agent orchestration"]
+        page = st.radio("WORKSPACE", pages, index=pages.index("Public benchmark results"), label_visibility="visible")
     return frame, source, page
 
 
@@ -379,6 +380,110 @@ def _redistribution_page(scenario: dict, source: str, recipient_data: pd.DataFra
     st.caption("This is an allocation comparison only. The prototype does not contact recipients, create a pickup route, or certify food safety.")
 
 
+def _agent_orchestration_page(metrics: pd.DataFrame | None, details: dict | None,
+                              scenario: dict, source: str, recipient_data: pd.DataFrame):
+    st.subheader("End-to-end agent workflow")
+    st.markdown('<div class="section-intro">Run one service scenario through demand, preparation, waste, surplus review, recipient allocation, and a final orchestration summary.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="notice"><strong>Prototype scope:</strong> These are transparent software components, not autonomous decision-makers. This end-to-end scenario uses the selected active dataset and simulated recipients. Staff approval is required before the allocation stage.</div>', unsafe_allow_html=True)
+
+    if metrics is None or details is None or scenario["prediction"] is None:
+        st.warning("The forecasting agent cannot run on this dataset yet. Check that it has enough distinct service dates and no duplicate date/meal rows.")
+        return
+
+    prediction = float(scenario["prediction"])
+    errors = details["validation_errors"].get(scenario["model"], details["validation_errors"]["Historical average"])
+    cu, co = 5.0, 2.0
+    recommendation = recommend_quantity(prediction, errors, cu, co)
+
+    st.markdown("#### 1 · Demand Forecasting Agent")
+    forecast_cols = st.columns(4)
+    forecast_cols[0].metric("Forecast diners", f"{prediction:,.0f}")
+    forecast_cols[1].metric("Selected model", scenario["model"])
+    forecast_cols[2].metric("Service", scenario["meal"])
+    forecast_cols[3].metric("Input data", source)
+    st.caption("This scenario forecast comes from the active service dataset. The separately reported Finland benchmark is evaluated on its own page.")
+
+    st.markdown("#### 2 · Mess Preparation Agent")
+    prep_cols = st.columns(3)
+    prep_cols[0].metric("Recommended preparation", f"{recommendation['quantity']:,} meals")
+    prep_cols[1].metric("Shortage / waste cost ratio", f"{cu:g} / {co:g}")
+    prep_cols[2].metric("Uncertainty buffer", f"{recommendation['z'] * recommendation['sigma']:+.1f} meals")
+    st.caption(f"The recommendation uses the validation error spread (σ = {recommendation['sigma']:.1f}) and a critical-ratio rule. Cost values are illustrative assumptions that require operational review.")
+
+    st.markdown("#### 3 · Waste Monitoring and 4 · Surplus Assessment Agents")
+    quantity_cols = st.columns(4)
+    with quantity_cols[0]:
+        prepared = st.number_input("Prepared meals", min_value=0, max_value=10000, value=int(recommendation["quantity"]), step=5, key="surplus_prepared")
+    with quantity_cols[1]:
+        consumed_default = min(prepared, int(round(prepared * .90)))
+        consumed = st.number_input("Consumed meals", min_value=0, max_value=prepared, value=consumed_default, step=5, key="surplus_consumed")
+    with quantity_cols[2]:
+        category = st.selectbox("Food category", ["Hot meal", "Bakery", "Whole fruit", "Other"], key="surplus_category")
+    with quantity_cols[3]:
+        hold = st.number_input("Holding time (minutes)", min_value=0, max_value=720, value=30, step=5, key="surplus_holding")
+    elapsed = st.number_input("Minutes since preparation", min_value=0, max_value=720, value=45, step=5, key="surplus_elapsed")
+
+    leftover = max(0, int(prepared) - int(consumed))
+    screen = assess_surplus(category, int(hold), int(elapsed))
+    eligible = screen["eligible"] and leftover > 0
+    waste_cols = st.columns(3)
+    waste_cols[0].metric("Recorded surplus", f"{leftover:,} meals")
+    waste_cols[1].metric("Screening outcome", screen["label"] if leftover else "No surplus recorded")
+    waste_cols[2].metric("Staff approval", "Required" if eligible else "Not available")
+    for label, passed in screen["checks"].items():
+        st.write(("✅ " if passed else "⚠️ ") + label)
+    st.caption(screen["note"])
+
+    token = (source, str(scenario["date"]), scenario["meal"], int(prepared), int(consumed), category, int(hold), int(elapsed))
+    if st.button("Record staff approval for this scenario", type="primary", disabled=not eligible, key="orchestration_staff_approval"):
+        st.session_state.approved_surplus_scenario = token
+    approved = eligible and st.session_state.get("approved_surplus_scenario") == token
+    st.session_state.staff_approved_current = approved
+
+    st.markdown("#### 5 · Organization Supply Agent")
+    if not approved:
+        st.info("Waiting for staff approval of this exact surplus scenario. Allocation remains paused until approval is recorded.")
+        allocation_status = "Waiting for staff approval"
+    else:
+        needs = recipient_data["need"].astype(int).tolist()
+        capacities = recipient_data["capacity"].astype(int).tolist()
+        distances = recipient_data["distance_km"].astype(float).tolist()
+        optimized, solver_label = optimize_allocate(leftover, needs, capacities, distances)
+        greedy = greedy_allocate(leftover, needs, capacities, distances)
+        allocation_frame = pd.DataFrame({
+            "Simulated organization": recipient_data["recipient_name"].astype(str).tolist(),
+            "Need": needs,
+            "Capacity": capacities,
+            "Distance (km)": distances,
+            "Optimized allocation": optimized,
+            "Nearest-first allocation": greedy,
+        })
+        st.dataframe(allocation_frame, hide_index=True, use_container_width=True)
+        optimized_summary = allocation_summary(optimized, needs, distances)
+        greedy_summary = allocation_summary(greedy, needs, distances)
+        alloc_cols = st.columns(3)
+        alloc_cols[0].metric("Meals allocated", f"{optimized_summary['recovered']:,}", f"{optimized_summary['recovered'] - greedy_summary['recovered']:+,} vs nearest-first")
+        alloc_cols[1].metric("Unmet need", f"{optimized_summary['unmet']:,}", f"{optimized_summary['unmet'] - greedy_summary['unmet']:+,} vs nearest-first")
+        alloc_cols[2].metric("Surplus recovered", f"{100 * optimized_summary['recovered'] / max(leftover, 1):.1f}%")
+        st.caption(f"{solver_label}. Recipient names, needs, capacities, and distances are simulated; no organization is contacted and no delivery is dispatched.")
+        allocation_status = "Allocation comparison completed on simulated recipient data"
+
+    st.markdown("#### 6 · Orchestration Agent: combined recommendation")
+    run_summary = pd.DataFrame([
+        {"Stage": "Demand forecast", "Output": f"{prediction:.0f} expected diners · {scenario['model']}", "Status": "Ready"},
+        {"Stage": "Kitchen preparation", "Output": f"Prepare about {recommendation['quantity']:,} meals", "Status": "Recommendation"},
+        {"Stage": "Waste monitoring", "Output": f"{leftover:,} surplus meals recorded", "Status": "Scenario input"},
+        {"Stage": "Surplus assessment", "Output": screen["label"] if leftover else "No surplus recorded", "Status": "Staff review required" if eligible else "Not eligible under demo rules"},
+        {"Stage": "Organization supply", "Output": allocation_status, "Status": "Simulated" if approved else "Approval gated"},
+    ])
+    st.dataframe(run_summary, hide_index=True, use_container_width=True)
+    if approved:
+        st.success(f"Combined scenario: forecast {prediction:.0f} diners, recommend preparing {recommendation['quantity']:,} meals, and compare allocation of {leftover:,} staff-approved surplus meals across simulated organizations.")
+    else:
+        st.info(f"Combined scenario: forecast {prediction:.0f} diners and recommend preparing {recommendation['quantity']:,} meals. The surplus stage is {screen['label'] if leftover else 'waiting for a surplus record'}; the orchestration agent will not continue to allocation without staff approval.")
+    st.caption("This is a scenario demonstration. It does not show measured waste reduction, certify food safety, or represent a live supply network.")
+
+
 def _data_page(data: pd.DataFrame, quality: dict, source: str):
     st.subheader("Data quality & records")
     st.markdown('<div class="section-intro">Review coverage and key checks before using forecasts. The demo data is generated and labelled; uploaded data retains an unverified-source label.</div>', unsafe_allow_html=True)
@@ -423,6 +528,7 @@ def render_dashboard():
         "Redistribution": ("Match surplus to local need", "Compare an allocation model with a nearest-first baseline using editable simulated recipients."),
         "Public benchmark results": ("Results from observed dining data", "Three trained models on a public measured dataset, selected on validation and evaluated on an untouched chronological test."),
         "Data & quality": ("Know what the numbers represent", "Inspect provenance, coverage, quantity checks and every active service record."),
+        "Agent orchestration": ("See the agents work together", "Run one service scenario through the forecasting, preparation, waste, surplus, and organization-supply components."),
     }
     title, subtitle = headers[page]
     header_source = "PUBLIC MEASURED BENCHMARK · FINLAND" if page == "Public benchmark results" else source
@@ -441,5 +547,7 @@ def render_dashboard():
         _surplus_page(data, scenario, source)
     elif page == "Redistribution":
         _redistribution_page(scenario, source, recipient_data)
+    elif page == "Agent orchestration":
+        _agent_orchestration_page(metrics, details, scenario, source, recipient_data)
     elif page == "Data & quality":
         _data_page(data, quality, source)

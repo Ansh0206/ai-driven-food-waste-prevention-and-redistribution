@@ -10,6 +10,7 @@ MessWise is a local Streamlit web app for exploring a prevention-first food-serv
 - **Demand forecast:** chronological 70/15/15 comparison of historical and moving-average baselines, linear regression, random forest and XGBoost; interactive service date, meal, weather and calendar inputs.
 - **Kitchen plan:** change shortage and waste costs, see the critical-ratio recommendation and holdout trade-off, then download the plan.
 - **Public benchmark results:** train linear regression, random forest and XGBoost on an attributed, measured external school-dining dataset; select by validation MAE and report all results on a later untouched test period.
+- **Agent orchestration:** run one service scenario across demand forecasting, preparation planning, waste measurement, surplus assessment, staff approval, and simulated recipient allocation; review the combined recommendation at the end.
 - **Surplus & safety:** enter prepared and consumed amounts, inspect example screening checks, and record staff approval for the exact scenario.
 - **Redistribution:** approval-gated, editable recipient needs/capacities/distances; compare PuLP allocation with a nearest-first baseline.
 - **Data & quality:** inspect schema, coverage, duplicate service rows, quantity checks and records; download the active dataset.
@@ -33,6 +34,8 @@ data/recipient_scenario_synthetic.csv
 data/finland_school_food_waste_2024_2025.xlsx
 reports/finland_public_benchmark_results.md
 ```
+
+The agent workflow is a modular decision-support prototype: forecasting, preparation, surplus screening, and recipient allocation are implemented as model- or rule-based components and coordinated by the dashboard. They are not independent autonomous AI agents. Food-safety decisions remain with qualified staff, and the default recipient scenario is simulated.
 
 ## Included data
 
