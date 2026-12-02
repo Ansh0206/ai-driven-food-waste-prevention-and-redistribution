@@ -1,0 +1,3 @@
+Policy,Matched pickups,Matched food units,Perishable pickups,Perishable food units,Total estimated trip km,Mean estimated trip km
+Distance-first,50,101,5,8,681.9539226468582,13.639078452937165
+Perishable-first,50,104,50,104,925.7040431878366,18.514080863756732

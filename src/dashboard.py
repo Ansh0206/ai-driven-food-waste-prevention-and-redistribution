@@ -11,6 +11,7 @@ from src.data_service import dataset_quality, load_demo_dataset, load_recipient_
 from src.forecast import compare_models, predict_scenario
 from src.prepare import outcomes, recommend_quantity
 from src.public_benchmark import TARGETS, run_benchmark
+from src.public_resource_benchmarks import run_flic_benchmark, run_foodgo_benchmark
 from src.surplus import assess_surplus
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -98,7 +99,7 @@ def _dataset_from_sidebar():
                 st.error(f"This file could not be loaded: {exc}")
                 st.stop()
         st.markdown("---")
-        pages = ["Overview", "Agent orchestration", "Demand forecast", "Kitchen plan", "Public benchmark results", "Surplus & safety", "Redistribution", "Data & quality"]
+        pages = ["Overview", "Agent orchestration", "Demand forecast", "Kitchen plan", "Public benchmark results", "Public food & routing evidence", "Surplus & safety", "Redistribution", "Data & quality"]
         page = st.radio("WORKSPACE", pages, index=pages.index("Public benchmark results"), label_visibility="visible")
     return frame, source, page
 
@@ -328,6 +329,84 @@ def _public_results_page():
     d3.download_button("Download cleaned observations", public_data.to_csv(index=False).encode("utf-8"), "finland_school_food_waste_clean.csv", "text/csv")
 
 
+@st.cache_data(show_spinner="Loading measured leftover and pickup-scheduling benchmarks…")
+def _resource_benchmarks():
+    return run_flic_benchmark(), run_foodgo_benchmark()
+
+
+def _public_resource_page():
+    st.subheader("Measured leftovers and pickup scheduling")
+    st.markdown('<div class="section-intro">Two additional public datasets let us show measured food-leftover mass and a capacity/time-window-constrained redistribution assignment.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="notice"><strong>Read the evidence correctly:</strong> FLIC measures food left on diners’ trays; it cannot tell whether unserved kitchen food is safe to donate. FoodGo is a public test benchmark, not live donor, NGO, or driver data.</div>', unsafe_allow_html=True)
+    flic, foodgo = _resource_benchmarks()
+    selected = flic["results"].loc[flic["results"]["Selected by validation"]].iloc[0]
+    a, b, c, d = st.columns(4)
+    a.metric("Measured tray records", f"{flic['source_rows']}", f"{flic['tray_days']} collection days · Italy")
+    b.metric("Leftover mass estimate · test MAE", f"{selected['Test MAE (g per course item)']:.2f} g", f"{selected['Test RMSE (g per course item)']:.2f} g RMSE")
+    c.metric("Donation requests", f"{foodgo['order_count']}", f"{foodgo['perishable_order_count']} marked perishable")
+    d.metric("Volunteer records", f"{foodgo['volunteer_count']}", f"{foodgo['total_vehicle_capacity']} total capacity units")
+
+    st.markdown("#### What food categories had measured plate leftovers?")
+    course_results = flic["course_results"].copy()
+    left, right = st.columns([1, 1.2])
+    with left:
+        st.dataframe(course_results[["Course", "served_mass_g", "measured_leftover_g", "leftover_share_of_served_pct", "mean_leftover_g_per_item"]].rename(columns={
+            "served_mass_g": "Served mass (g)", "measured_leftover_g": "Leftover mass (g)",
+            "leftover_share_of_served_pct": "Leftover / served (%)", "mean_leftover_g_per_item": "Mean per tray-course (g)"
+        }).style.format({"Leftover / served (%)": "{:.1f}%", "Mean per tray-course (g)": "{:.1f}"}), use_container_width=True, hide_index=True)
+    with right:
+        st.bar_chart(course_results.set_index("Course")[["leftover_share_of_served_pct"]].rename(columns={"leftover_share_of_served_pct": "Leftover mass / served mass (%)"}), color="#19775c")
+    st.caption("Measured plate leftovers after diners ate. Highest share in this dataset: side dishes (31.9%), followed by second course (22.5%). These are waste-measurement categories, not donation-suitability labels.")
+
+    with st.expander("How well did image-derived pixels estimate leftover mass?"):
+        st.write(f"The chronological split held out entire days. Validation selected **{flic['selected']}** using validation MAE; its final test MAE was **{selected['Test MAE (g per course item)']:.2f} g per course item** (WAPE {selected['Test WAPE (%)']:.1f}%).")
+        st.dataframe(flic["results"].rename(columns={
+            "Validation MAE (g per course item)": "Validation MAE (g/item)",
+            "Test MAE (g per course item)": "Test MAE (g/item)",
+            "Test RMSE (g per course item)": "Test RMSE (g/item)",
+            "Test WAPE (%)": "Test WAPE (%)",
+        })[["Method", "Selected by validation", "Validation MAE (g/item)", "Test MAE (g/item)", "Test RMSE (g/item)", "Test WAPE (%)"]].style.format({
+            "Validation MAE (g/item)": "{:.2f}", "Test MAE (g/item)": "{:.2f}",
+            "Test RMSE (g/item)": "{:.2f}", "Test WAPE (%)": "{:.1f}%"
+        }), use_container_width=True, hide_index=True)
+        st.caption(f"Training dates: {flic['train_start']}–{flic['train_end']}; validation: {flic['validation_start']}–{flic['validation_end']}; test: {flic['test_start']}–{flic['test_end']}. Test dates were not used to select the method.")
+
+    st.markdown("#### Can supply be matched to available drivers and time windows?")
+    foodgo_results = foodgo["results"].copy()
+    strategy = st.radio("Assignment objective", foodgo_results["Policy"].tolist(), horizontal=True,
+                        help="Both methods assign at most one request per volunteer, respect order quantity and capacity, and check pickup/drop-off windows plus volunteer shift time.")
+    chosen_policy = foodgo_results[foodgo_results["Policy"] == strategy].iloc[0]
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Matched pickup runs", f"{int(chosen_policy['Matched pickups'])} / {foodgo['volunteer_count']}")
+    m2.metric("Matched food units", f"{int(chosen_policy['Matched food units'])}")
+    m3.metric("Perishable pickups", f"{int(chosen_policy['Perishable pickups'])}")
+    m4.metric("Mean distance estimate", f"{chosen_policy['Mean estimated trip km']:.1f} km")
+    st.dataframe(foodgo_results.style.format({
+        "Total estimated trip km": "{:.1f}", "Mean estimated trip km": "{:.1f}"
+    }), use_container_width=True, hide_index=True)
+    assignment = foodgo["assignments"][strategy]
+    if not assignment.empty:
+        point_data = pd.concat([
+            assignment[["Pickup latitude", "Pickup longitude"]].rename(columns={"Pickup latitude": "lat", "Pickup longitude": "lon"}),
+            assignment[["Dropoff latitude", "Dropoff longitude"]].rename(columns={"Dropoff latitude": "lat", "Dropoff longitude": "lon"}),
+        ], ignore_index=True)
+        st.map(point_data, size=18, color="#19775c")
+        shown_assignment = assignment[["RequestID", "VolunteerID", "Quantity", "Perishable", "Vehicle capacity", "Trip distance proxy km", "Estimated pickup minute", "Estimated delivery minute", "Estimated return minute"]].rename(columns={
+            "RequestID": "Request", "VolunteerID": "Volunteer", "Quantity": "Food units", "Vehicle capacity": "Vehicle cap.",
+            "Trip distance proxy km": "Distance proxy (km)", "Estimated pickup minute": "Pickup estimate",
+            "Estimated delivery minute": "Delivery estimate", "Estimated return minute": "Return estimate"
+        })
+        for time_column in ["Pickup estimate", "Delivery estimate", "Return estimate"]:
+            shown_assignment[time_column] = shown_assignment[time_column].map(lambda minute: f"{int(minute) // 60:02d}:{int(minute) % 60:02d}")
+        st.dataframe(shown_assignment.round(1), use_container_width=True, hide_index=True)
+        st.download_button("Download assigned pickup runs", assignment.to_csv(index=False).encode("utf-8"),
+                           f"foodgo_{strategy.lower().replace('-', '_')}_assignments.csv", "text/csv")
+    st.caption("FoodGo orders and volunteer slots are from the Pittsburgh-area test dataset. The benchmark assumes 25 km/h and uses straight-line distance to check trip/shift timing; it excludes road detours, traffic, multi-stop routing, and live partner data.")
+    st.markdown("#### What decides whether food is suitable?")
+    st.info("This prototype does not let a model declare food safe. A future workflow should classify each record as unserved kitchen surplus, sealed packaged surplus, served/exposed food, or inedible scraps, then require responsible staff to assess preparation time, temperature and handling history, packaging, and local rules before any allocation.")
+    st.caption("Sources: [FLIC tray leftover dataset (CC BY 4.0)](https://doi.org/10.3390/app16115465) · [FoodGo scheduling benchmark (CC BY 4.0)](https://doi.org/10.5281/zenodo.3801643) · [FSSAI surplus-food regulations](https://fssai.gov.in/upload/uploadfiles/files/Gazette_Notification_Surplus_Food_06_08_2019.pdf)")
+
+
 def _redistribution_page(scenario: dict, source: str, recipient_data: pd.DataFrame):
     st.subheader("Redistribution planning")
     st.markdown('<div class="section-intro">Allocate only after the responsible staff member has assessed and approved the current surplus scenario.</div>', unsafe_allow_html=True)
@@ -537,7 +616,7 @@ def render_dashboard():
     quality = dataset_quality(data)
     recipient_data = load_recipient_scenario(RECIPIENT_PATH)
     metrics, details = None, None
-    if page != "Public benchmark results" and quality["duplicate_services"] == 0 and data["date"].nunique() >= 30:
+    if page not in {"Public benchmark results", "Public food & routing evidence"} and quality["duplicate_services"] == 0 and data["date"].nunique() >= 30:
         try:
             metrics, details = _forecast(data)
         except Exception as exc:
@@ -551,11 +630,12 @@ def render_dashboard():
         "Surplus & safety": ("Keep people in the safety loop", "Record service quantities, review the assessment rules and require staff approval before redistribution."),
         "Redistribution": ("Match surplus to local need", "Compare an allocation model with a nearest-first baseline using editable simulated recipients."),
         "Public benchmark results": ("Results from observed dining data", "Three trained models on a public measured dataset, selected on validation and evaluated on an untouched chronological test."),
+        "Public food & routing evidence": ("Measure leftovers and plan pickups", "Two additional public benchmarks show measured tray leftovers and pickup scheduling under capacity and time-window constraints."),
         "Data & quality": ("Know what the numbers represent", "Inspect provenance, coverage, quantity checks and every active service record."),
         "Agent orchestration": ("See the agents work together", "Run one service scenario through the forecasting, preparation, waste, surplus, and organization-supply components."),
     }
     title, subtitle = headers[page]
-    header_source = "PUBLIC MEASURED BENCHMARK · FINLAND" if page == "Public benchmark results" else source
+    header_source = "PUBLIC MEASURED BENCHMARKS · ITALY + US TEST DATA" if page == "Public food & routing evidence" else "PUBLIC MEASURED BENCHMARK · FINLAND" if page == "Public benchmark results" else source
     _header(header_source, title, subtitle)
     if quality["duplicate_services"]:
         st.warning(f"This dataset has {quality['duplicate_services']} repeated date/meal service rows. Forecasting is paused until those records are reviewed.")
@@ -567,6 +647,8 @@ def render_dashboard():
         _kitchen_page(data, metrics, details, scenario, source)
     elif page == "Public benchmark results":
         _public_results_page()
+    elif page == "Public food & routing evidence":
+        _public_resource_page()
     elif page == "Surplus & safety":
         _surplus_page(data, scenario, source)
     elif page == "Redistribution":
