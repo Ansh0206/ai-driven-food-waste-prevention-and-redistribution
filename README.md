@@ -12,7 +12,7 @@ MessWise is a local Streamlit web app for exploring a prevention-first food-serv
 - **Public benchmark results:** train linear regression, random forest and XGBoost on an attributed, measured external school-dining dataset; select by validation MAE and report all results on a later untouched test period.
 - **Agent orchestration:** run one service scenario across demand forecasting, preparation planning, waste measurement, surplus assessment, staff approval, and simulated recipient allocation; review the combined recommendation at the end.
 - **Surplus & safety:** enter prepared and consumed amounts, inspect example screening checks, and record staff approval for the exact scenario.
-- **Redistribution:** approval-gated, editable recipient needs/capacities/distances; compare PuLP allocation with a nearest-first baseline.
+- **Redistribution:** approval-gated recipient allocation; compare max-min coverage with a nearest-first baseline using simulated needs, capacities, and distances.
 - **Data & quality:** inspect schema, coverage, duplicate service rows, quantity checks and records; download the active dataset.
 - **CSV upload:** select an approved service-level CSV in the sidebar. Required fields and quantity consistency are validated before analysis. Do not include personally identifying student data.
 
@@ -26,13 +26,19 @@ src/data_service.py        Dataset loading, validation and quality summaries
 src/make_data.py           Deterministic synthetic service-data generator
 src/forecast.py            Chronological model comparison and scenario forecasts
 src/public_benchmark.py    Reproducible experiment on the attributed Finland dataset
+src/agent_workflow_demo.py Reproducible fixed workflow demonstration
+scripts/build_first_draft_docx.py Build the formatted Word research draft from Markdown
 src/prepare.py             Cost-sensitive preparation quantity
 src/surplus.py             Assessment-only screening rules
-src/allocate.py            PuLP allocation and greedy baseline
+src/allocate.py            Max-min coverage allocation and nearest-first baseline
 data/synthetic_mess_data.csv
 data/recipient_scenario_synthetic.csv
 data/finland_school_food_waste_2024_2025.xlsx
 reports/finland_public_benchmark_results.md
+reports/agent_workflow_demo_results.md
+data/agent_workflow_demo_allocation.csv
+reports/first_paper_draft.md
+reports/MessWise_First_Draft.docx
 ```
 
 The agent workflow is a modular decision-support prototype: forecasting, preparation, surplus screening, and recipient allocation are implemented as model- or rule-based components and coordinated by the dashboard. They are not independent autonomous AI agents. Food-safety decisions remain with qualified staff, and the default recipient scenario is simulated.
@@ -44,6 +50,8 @@ The agent workflow is a modular decision-support prototype: forecasting, prepara
 - `data/finland_school_food_waste_2024_2025.xlsx`: measured public data from one Finnish secondary school (155 school days), published on Zenodo under CC BY 4.0. Attribution: Kuusisto, A., Latva, J., & Wilén, E. (2026), DOI [10.5281/zenodo.20825233](https://doi.org/10.5281/zenodo.20825233). This is an external benchmark, not local college data.
 - Recreate the service CSV with `python src\make_data.py`.
 - Refit the three public benchmark models and regenerate result files with `python src\public_benchmark.py`.
+- Reproduce the fixed synthetic agent workflow and allocation result with `python -m src.agent_workflow_demo`.
+- Rebuild the Word paper draft from its Markdown source with `python scripts\build_first_draft_docx.py` (requires `python-docx`).
 
 The service CSV contract requires: `date`, `meal_period`, `menu_category`, `expected_attendance`, `demand`, `prepared_qty`, `consumed_qty`, `leftover_qty`, `is_weekend`, `is_holiday`, `is_exam_day`, `temperature`, and `rainfall`. The validator checks non-negative quantities, consumed ≤ prepared, and `leftover_qty = prepared_qty − consumed_qty`. Extra columns are preserved.
 

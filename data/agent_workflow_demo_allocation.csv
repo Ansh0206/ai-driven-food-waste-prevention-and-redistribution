@@ -1,0 +1,5 @@
+Recipient (simulated),Need,Capacity,Distance (km),Max-min allocation,Nearest-first allocation
+Community kitchen,90,95,2.4,17,0
+Student support centre,75,70,1.2,13,57
+Local shelter,80,85,4.1,15,0
+Neighbourhood pantry,65,60,3.0,12,0

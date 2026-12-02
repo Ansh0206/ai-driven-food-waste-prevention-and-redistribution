@@ -267,7 +267,7 @@ def _public_results_page():
     left, right = st.columns([1.35, 1])
     with left:
         st.write("**Kuusisto, A., Latva, J., & Wilén, E. (2026).** *Food waste dataset: secondary school in Finland 2024–2025.* Zenodo. [DOI: 10.5281/zenodo.20825233](https://doi.org/10.5281/zenodo.20825233). Licensed under CC BY 4.0.")
-        st.caption("Dataset description reports 155 school days, diner counts, a 25-menu lunch cycle, kitchen/serving waste and plate waste. The last 20 observations are an intervention period. One kitchen/serving waste value is missing; the two targets below are complete and are not imputed.")
+        st.caption("Dataset description reports 155 school days, diner counts, a 25-menu lunch cycle, kitchen/serving waste, and plate waste. The last 20 observations are an intervention period. One kitchen/serving waste label is missing in training; it is excluded for that target only. Validation and test labels are complete.")
     with right:
         public_data = _public_benchmark()["data"]
         st.markdown(f'<div class="soft-card"><span class="status-pill">MEASURED PUBLIC OBSERVATIONS</span><h2 style="margin:16px 0 4px">{len(public_data)} school days</h2><p>{public_data["date"].min().date()} to {public_data["date"].max().date()} · single-site data</p></div>', unsafe_allow_html=True)
@@ -286,6 +286,8 @@ def _public_results_page():
     st.caption("Known-at-planning features only: menu-cycle ID, weekday, month and service order. No weather or academic calendar values are invented. Models: linear regression, random forest, XGBoost. Baselines: historical mean and last-seven-service mean. Validation MAE selects among the three trained models; the test set is held out.")
 
     target = st.selectbox("Measured outcome", list(TARGETS), format_func=lambda key: f"{TARGETS[key]['label']} ({TARGETS[key]['unit']})")
+    counts = result["target_observations"][target]
+    st.caption(f"Labeled observations for this outcome: {counts['train']} training, {counts['validation']} validation, and {counts['test']} final test.")
     target_rows = results[results["Target"] == target].copy()
     selected = result["selected_by_target"][target]
     selected_row = target_rows[target_rows["Model"] == selected].iloc[0]
@@ -367,16 +369,18 @@ def _redistribution_page(scenario: dict, source: str, recipient_data: pd.DataFra
     optimized, solver_label = optimize_allocate(surplus, needs, capacities, distances)
     greedy = greedy_allocate(surplus, needs, capacities, distances)
     left, right = st.columns(2)
-    for col, title, allocations in [(left, "Cost-aware optimization", optimized), (right, "Nearest-first baseline", greedy)]:
+    for col, title, allocations in [(left, "Fair-share optimization", optimized), (right, "Nearest-first baseline", greedy)]:
         col.markdown(f"#### {title}")
         col.dataframe(pd.DataFrame({"Recipient": names, "Allocated": allocations, "Unmet need": [max(0, needs[i] - allocations[i]) for i in range(len(names))]}), hide_index=True, use_container_width=True)
     st.caption(solver_label + ". All recipients, needs, capacities and distances in the default scenario are simulated.")
-    optimized_summary = allocation_summary(optimized, needs, distances)
-    greedy_summary = allocation_summary(greedy, needs, distances)
-    a, b, c = st.columns(3)
+    optimized_summary = allocation_summary(optimized, needs, distances, capacities)
+    greedy_summary = allocation_summary(greedy, needs, distances, capacities)
+    a, b, c, d = st.columns(4)
     a.metric("Meals recovered", f"{optimized_summary['recovered']:,}", f"{optimized_summary['recovered'] - greedy_summary['recovered']:+,} vs nearest-first")
     b.metric("Unmet recipient demand", f"{optimized_summary['unmet']:,}", f"{optimized_summary['unmet'] - greedy_summary['unmet']:+,} vs nearest-first")
     c.metric("Recovery rate", f"{100 * optimized_summary['recovered'] / max(surplus, 1):.1f}%")
+    d.metric("Lowest recipient coverage", f"{100 * optimized_summary['minimum_coverage']:.1f}%", f"{100 * (optimized_summary['minimum_coverage'] - greedy_summary['minimum_coverage']):+.1f} pts vs nearest-first")
+    st.caption("The fair-share method raises the least-covered recipient share first, then uses distance to break remaining allocation choices.")
     st.caption("This is an allocation comparison only. The prototype does not contact recipients, create a pickup route, or certify food safety.")
 
 
@@ -459,13 +463,14 @@ def _agent_orchestration_page(metrics: pd.DataFrame | None, details: dict | None
             "Nearest-first allocation": greedy,
         })
         st.dataframe(allocation_frame, hide_index=True, use_container_width=True)
-        optimized_summary = allocation_summary(optimized, needs, distances)
-        greedy_summary = allocation_summary(greedy, needs, distances)
-        alloc_cols = st.columns(3)
+        optimized_summary = allocation_summary(optimized, needs, distances, capacities)
+        greedy_summary = allocation_summary(greedy, needs, distances, capacities)
+        alloc_cols = st.columns(4)
         alloc_cols[0].metric("Meals allocated", f"{optimized_summary['recovered']:,}", f"{optimized_summary['recovered'] - greedy_summary['recovered']:+,} vs nearest-first")
         alloc_cols[1].metric("Unmet need", f"{optimized_summary['unmet']:,}", f"{optimized_summary['unmet'] - greedy_summary['unmet']:+,} vs nearest-first")
         alloc_cols[2].metric("Surplus recovered", f"{100 * optimized_summary['recovered'] / max(leftover, 1):.1f}%")
-        st.caption(f"{solver_label}. Recipient names, needs, capacities, and distances are simulated; no organization is contacted and no delivery is dispatched.")
+        alloc_cols[3].metric("Lowest recipient coverage", f"{100 * optimized_summary['minimum_coverage']:.1f}%", f"{100 * (optimized_summary['minimum_coverage'] - greedy_summary['minimum_coverage']):+.1f} pts vs nearest-first")
+        st.caption(f"{solver_label}. The optimizer maximizes the least-covered share of recipient capacity, then minimizes distance. Recipient names, needs, capacities, and distances are simulated; no organization is contacted and no delivery is dispatched.")
         allocation_status = "Allocation comparison completed on simulated recipient data"
 
     st.markdown("#### 6 · Orchestration Agent: combined recommendation")
@@ -482,6 +487,25 @@ def _agent_orchestration_page(metrics: pd.DataFrame | None, details: dict | None
     else:
         st.info(f"Combined scenario: forecast {prediction:.0f} diners and recommend preparing {recommendation['quantity']:,} meals. The surplus stage is {screen['label'] if leftover else 'waiting for a surplus record'}; the orchestration agent will not continue to allocation without staff approval.")
     st.caption("This is a scenario demonstration. It does not show measured waste reduction, certify food safety, or represent a live supply network.")
+    export_rows = [
+        {"Section": "Scenario", "Metric": "Data source", "Value": source, "Status": "Provenance label"},
+        {"Section": "Scenario", "Metric": "Service", "Value": f"{scenario['date']} · {scenario['meal']}", "Status": "Scenario input"},
+        {"Section": "Demand forecast", "Metric": "Forecast diners", "Value": round(prediction, 2), "Status": scenario["model"]},
+        {"Section": "Preparation", "Metric": "Recommended meals", "Value": recommendation["quantity"], "Status": "Illustrative cost assumptions"},
+        {"Section": "Waste monitoring", "Metric": "Prepared / consumed / surplus", "Value": f"{prepared} / {consumed} / {leftover}", "Status": "Scenario inputs"},
+        {"Section": "Surplus assessment", "Metric": "Screening", "Value": screen["label"], "Status": "Staff approval recorded" if approved else "Awaiting staff approval"},
+    ]
+    if approved:
+        for row in allocation_frame.itertuples(index=False):
+            export_rows.append({"Section": "Organization supply", "Metric": row[0],
+                                "Value": f"fair-share={row[4]}, nearest-first={row[5]}", "Status": "Simulated recipient"})
+        export_rows.extend([
+            {"Section": "Organization supply", "Metric": "Meals allocated", "Value": optimized_summary["recovered"], "Status": solver_label},
+            {"Section": "Organization supply", "Metric": "Lowest recipient coverage", "Value": round(optimized_summary["minimum_coverage"], 4), "Status": "Fair-share allocation"},
+        ])
+    export = pd.DataFrame(export_rows)
+    st.download_button("Download this workflow run", export.to_csv(index=False).encode("utf-8"),
+                       f"agent_workflow_{scenario['date']}_{scenario['meal']}.csv", "text/csv")
 
 
 def _data_page(data: pd.DataFrame, quality: dict, source: str):

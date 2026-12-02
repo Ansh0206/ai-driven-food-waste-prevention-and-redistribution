@@ -239,3 +239,123 @@ date,Target,Target label,Model,Selected by validation,Actual,Predicted,Unit
 2025-04-09,PW_g_per_diner,Plate waste per diner,XGBoost,True,25.736196319018404,20.88797950744629,g per diner
 2025-04-10,PW_g_per_diner,Plate waste per diner,XGBoost,True,22.267217630853995,22.02648162841797,g per diner
 2025-04-11,PW_g_per_diner,Plate waste per diner,XGBoost,True,8.323450134770889,19.053325653076172,g per diner
+2025-03-11,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,18.68,9.232616822429906,kg
+2025-03-12,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,2.49,9.232616822429906,kg
+2025-03-13,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,4.34,9.232616822429906,kg
+2025-03-14,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,5.24,9.232616822429906,kg
+2025-03-17,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,2.41,9.232616822429906,kg
+2025-03-18,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,2.55,9.232616822429906,kg
+2025-03-19,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,1.34,9.232616822429906,kg
+2025-03-20,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,2.62,9.232616822429906,kg
+2025-03-21,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,2.98,9.232616822429906,kg
+2025-03-24,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,0.51,9.232616822429906,kg
+2025-03-25,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,2.69,9.232616822429906,kg
+2025-03-26,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,2.67,9.232616822429906,kg
+2025-03-27,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,2.77,9.232616822429906,kg
+2025-03-28,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,7.19,9.232616822429906,kg
+2025-03-31,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,2.24,9.232616822429906,kg
+2025-04-01,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,3.81,9.232616822429906,kg
+2025-04-02,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,5.58,9.232616822429906,kg
+2025-04-03,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,2.09,9.232616822429906,kg
+2025-04-04,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,4.65,9.232616822429906,kg
+2025-04-07,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,4.19,9.232616822429906,kg
+2025-04-08,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,2.04,9.232616822429906,kg
+2025-04-09,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,4.48,9.232616822429906,kg
+2025-04-10,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,1.79,9.232616822429906,kg
+2025-04-11,KSW_kg,Kitchen and serving waste,Historical mean baseline,False,14.4,9.232616822429906,kg
+2025-03-11,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,18.68,6.122857142857144,kg
+2025-03-12,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,2.49,6.122857142857144,kg
+2025-03-13,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,4.34,6.122857142857144,kg
+2025-03-14,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,5.24,6.122857142857144,kg
+2025-03-17,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,2.41,6.122857142857144,kg
+2025-03-18,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,2.55,6.122857142857144,kg
+2025-03-19,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,1.34,6.122857142857144,kg
+2025-03-20,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,2.62,6.122857142857144,kg
+2025-03-21,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,2.98,6.122857142857144,kg
+2025-03-24,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,0.51,6.122857142857144,kg
+2025-03-25,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,2.69,6.122857142857144,kg
+2025-03-26,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,2.67,6.122857142857144,kg
+2025-03-27,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,2.77,6.122857142857144,kg
+2025-03-28,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,7.19,6.122857142857144,kg
+2025-03-31,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,2.24,6.122857142857144,kg
+2025-04-01,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,3.81,6.122857142857144,kg
+2025-04-02,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,5.58,6.122857142857144,kg
+2025-04-03,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,2.09,6.122857142857144,kg
+2025-04-04,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,4.65,6.122857142857144,kg
+2025-04-07,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,4.19,6.122857142857144,kg
+2025-04-08,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,2.04,6.122857142857144,kg
+2025-04-09,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,4.48,6.122857142857144,kg
+2025-04-10,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,1.79,6.122857142857144,kg
+2025-04-11,KSW_kg,Kitchen and serving waste,Last-7-service mean baseline,False,14.4,6.122857142857144,kg
+2025-03-11,KSW_kg,Kitchen and serving waste,Linear regression,False,18.68,2.7500166095406744,kg
+2025-03-12,KSW_kg,Kitchen and serving waste,Linear regression,False,2.49,3.5403286852908016,kg
+2025-03-13,KSW_kg,Kitchen and serving waste,Linear regression,False,4.34,4.714919950528074,kg
+2025-03-14,KSW_kg,Kitchen and serving waste,Linear regression,False,5.24,9.19872879266666,kg
+2025-03-17,KSW_kg,Kitchen and serving waste,Linear regression,False,2.41,8.156585676323694,kg
+2025-03-18,KSW_kg,Kitchen and serving waste,Linear regression,False,2.55,5.191225452629734,kg
+2025-03-19,KSW_kg,Kitchen and serving waste,Linear regression,False,1.34,2.7681469450360305,kg
+2025-03-20,KSW_kg,Kitchen and serving waste,Linear regression,False,2.62,3.7913438817764566,kg
+2025-03-21,KSW_kg,Kitchen and serving waste,Linear regression,False,2.98,14.754474670495705,kg
+2025-03-24,KSW_kg,Kitchen and serving waste,Linear regression,False,0.51,3.199500858253878,kg
+2025-03-25,KSW_kg,Kitchen and serving waste,Linear regression,False,2.69,4.097594023799822,kg
+2025-03-26,KSW_kg,Kitchen and serving waste,Linear regression,False,2.67,7.050162335771477,kg
+2025-03-27,KSW_kg,Kitchen and serving waste,Linear regression,False,2.77,8.368303316858793,kg
+2025-03-28,KSW_kg,Kitchen and serving waste,Linear regression,False,7.19,9.589999380663553,kg
+2025-03-31,KSW_kg,Kitchen and serving waste,Linear regression,False,2.24,3.1200277306013335,kg
+2025-04-01,KSW_kg,Kitchen and serving waste,Linear regression,False,3.81,6.8425837369871765,kg
+2025-04-02,KSW_kg,Kitchen and serving waste,Linear regression,False,5.58,11.134420516588131,kg
+2025-04-03,KSW_kg,Kitchen and serving waste,Linear regression,False,2.09,14.776676821546674,kg
+2025-04-04,KSW_kg,Kitchen and serving waste,Linear regression,False,4.65,19.37247046289465,kg
+2025-04-07,KSW_kg,Kitchen and serving waste,Linear regression,False,4.19,7.076037250117347,kg
+2025-04-08,KSW_kg,Kitchen and serving waste,Linear regression,False,2.04,7.977850137014139,kg
+2025-04-09,KSW_kg,Kitchen and serving waste,Linear regression,False,4.48,12.605982437222206,kg
+2025-04-10,KSW_kg,Kitchen and serving waste,Linear regression,False,1.79,12.946533633279008,kg
+2025-04-11,KSW_kg,Kitchen and serving waste,Linear regression,False,14.4,12.005078899433968,kg
+2025-03-11,KSW_kg,Kitchen and serving waste,Random forest,True,18.68,5.393948080634362,kg
+2025-03-12,KSW_kg,Kitchen and serving waste,Random forest,True,2.49,5.95284991292041,kg
+2025-03-13,KSW_kg,Kitchen and serving waste,Random forest,True,4.34,7.37445985146587,kg
+2025-03-14,KSW_kg,Kitchen and serving waste,Random forest,True,5.24,12.06766134203567,kg
+2025-03-17,KSW_kg,Kitchen and serving waste,Random forest,True,2.41,3.939906597304657,kg
+2025-03-18,KSW_kg,Kitchen and serving waste,Random forest,True,2.55,5.30336047890276,kg
+2025-03-19,KSW_kg,Kitchen and serving waste,Random forest,True,1.34,5.768875801809301,kg
+2025-03-20,KSW_kg,Kitchen and serving waste,Random forest,True,2.62,7.296130656660676,kg
+2025-03-21,KSW_kg,Kitchen and serving waste,Random forest,True,2.98,12.314466825441153,kg
+2025-03-24,KSW_kg,Kitchen and serving waste,Random forest,True,0.51,3.949480610846671,kg
+2025-03-25,KSW_kg,Kitchen and serving waste,Random forest,True,2.69,5.419848683808965,kg
+2025-03-26,KSW_kg,Kitchen and serving waste,Random forest,True,2.67,6.036061390553888,kg
+2025-03-27,KSW_kg,Kitchen and serving waste,Random forest,True,2.77,7.498657438767457,kg
+2025-03-28,KSW_kg,Kitchen and serving waste,Random forest,True,7.19,11.967436061982387,kg
+2025-03-31,KSW_kg,Kitchen and serving waste,Random forest,True,2.24,3.89100593063799,kg
+2025-04-01,KSW_kg,Kitchen and serving waste,Random forest,True,3.81,5.408344080634363,kg
+2025-04-02,KSW_kg,Kitchen and serving waste,Random forest,True,5.58,6.235348182761681,kg
+2025-04-03,KSW_kg,Kitchen and serving waste,Random forest,True,2.09,8.401352056372078,kg
+2025-04-04,KSW_kg,Kitchen and serving waste,Random forest,True,4.65,13.434617923565252,kg
+2025-04-07,KSW_kg,Kitchen and serving waste,Random forest,True,4.19,3.9026299306379895,kg
+2025-04-08,KSW_kg,Kitchen and serving waste,Random forest,True,2.04,5.405572080634363,kg
+2025-04-09,KSW_kg,Kitchen and serving waste,Random forest,True,4.48,6.006888271894769,kg
+2025-04-10,KSW_kg,Kitchen and serving waste,Random forest,True,1.79,7.416863502259522,kg
+2025-04-11,KSW_kg,Kitchen and serving waste,Random forest,True,14.4,11.893778160106487,kg
+2025-03-11,KSW_kg,Kitchen and serving waste,XGBoost,False,18.68,6.554523944854736,kg
+2025-03-12,KSW_kg,Kitchen and serving waste,XGBoost,False,2.49,7.136306285858154,kg
+2025-03-13,KSW_kg,Kitchen and serving waste,XGBoost,False,4.34,7.985754489898682,kg
+2025-03-14,KSW_kg,Kitchen and serving waste,XGBoost,False,5.24,11.897134780883789,kg
+2025-03-17,KSW_kg,Kitchen and serving waste,XGBoost,False,2.41,6.589156627655029,kg
+2025-03-18,KSW_kg,Kitchen and serving waste,XGBoost,False,2.55,6.633099555969238,kg
+2025-03-19,KSW_kg,Kitchen and serving waste,XGBoost,False,1.34,6.869232654571533,kg
+2025-03-20,KSW_kg,Kitchen and serving waste,XGBoost,False,2.62,7.729059219360352,kg
+2025-03-21,KSW_kg,Kitchen and serving waste,XGBoost,False,2.98,13.575165748596191,kg
+2025-03-24,KSW_kg,Kitchen and serving waste,XGBoost,False,0.51,5.629576206207275,kg
+2025-03-25,KSW_kg,Kitchen and serving waste,XGBoost,False,2.69,6.554523944854736,kg
+2025-03-26,KSW_kg,Kitchen and serving waste,XGBoost,False,2.67,7.136306285858154,kg
+2025-03-27,KSW_kg,Kitchen and serving waste,XGBoost,False,2.77,8.111489295959473,kg
+2025-03-28,KSW_kg,Kitchen and serving waste,XGBoost,False,7.19,11.849546432495117,kg
+2025-03-31,KSW_kg,Kitchen and serving waste,XGBoost,False,2.24,5.629576206207275,kg
+2025-04-01,KSW_kg,Kitchen and serving waste,XGBoost,False,3.81,6.554523944854736,kg
+2025-04-02,KSW_kg,Kitchen and serving waste,XGBoost,False,5.58,7.228903293609619,kg
+2025-04-03,KSW_kg,Kitchen and serving waste,XGBoost,False,2.09,10.363574028015137,kg
+2025-04-04,KSW_kg,Kitchen and serving waste,XGBoost,False,4.65,15.67529010772705,kg
+2025-04-07,KSW_kg,Kitchen and serving waste,XGBoost,False,4.19,5.72217321395874,kg
+2025-04-08,KSW_kg,Kitchen and serving waste,XGBoost,False,2.04,6.554523944854736,kg
+2025-04-09,KSW_kg,Kitchen and serving waste,XGBoost,False,4.48,7.228903293609619,kg
+2025-04-10,KSW_kg,Kitchen and serving waste,XGBoost,False,1.79,8.078353881835938,kg
+2025-04-11,KSW_kg,Kitchen and serving waste,XGBoost,False,14.4,11.948465347290039,kg

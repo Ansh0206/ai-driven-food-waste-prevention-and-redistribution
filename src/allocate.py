@@ -1,5 +1,5 @@
-"""Simulated surplus allocation and nearest-recipient greedy baseline."""
-import numpy as np
+"""Fair-share surplus allocation and nearest-recipient greedy baseline."""
+from math import ceil
 
 RECIPIENTS = ["Community kitchen", "Student support centre", "Local shelter", "Neighbourhood pantry"]
 CAPACITIES = [95, 70, 85, 60]
@@ -22,33 +22,44 @@ def optimize_allocate(surplus, needs=None, capacities=None, distances=None):
     capacities = list(CAPACITIES if capacities is None else capacities)
     distances = list(DISTANCES_KM if distances is None else distances)
     surplus = max(0, int(surplus))
-    try:
-        import pulp
-        prob = pulp.LpProblem("surplus_allocation", pulp.LpMinimize)
-        if hasattr(prob, "add_variable"):
-            variable = prob.add_variable
+    if not needs:
+        return [], "Max-min coverage allocation (no recipients configured)"
+
+    effective_needs = [min(max(0, int(needs[j])), max(0, int(capacities[j]))) for j in range(len(needs))]
+    available = min(surplus, sum(effective_needs))
+    if available == 0:
+        return [0] * len(needs), "Max-min coverage allocation (no allocable surplus)"
+
+    # Find the highest common coverage fraction whose integer minimum
+    # allocations fit within the available surplus.
+    low, high = 0.0, 1.0
+    for _ in range(64):
+        middle = (low + high) / 2
+        minimums = [int(ceil(middle * need - 1e-10)) if need else 0 for need in effective_needs]
+        if sum(minimums) <= available:
+            low = middle
         else:
-            variable = pulp.LpVariable
-        x = [variable(f"x_{j}", lowBound=0, upBound=min(needs[j], capacities[j]), cat="Integer") for j in range(len(needs))]
-        unmet = [variable(f"unmet_{j}", lowBound=0, cat="Integer") for j in range(len(needs))]
-        unrecovered = variable("unrecovered", lowBound=0, cat="Integer")
-        prob += pulp.lpSum(distances[j] * x[j] for j in range(len(needs))) + 100 * pulp.lpSum(unmet) + 100 * unrecovered
-        prob += pulp.lpSum(x) + unrecovered == surplus
-        for j in range(len(needs)): prob += x[j] + unmet[j] >= needs[j]
-        if not needs:
-            return [], "PuLP optimal solution (no recipients configured)"
-        solve_result = prob.solve(pulp.COIN_CMD(msg=False))
-        optimal = (solve_result.status_str == "Optimal" if hasattr(solve_result, "status_str")
-                   else pulp.LpStatus[prob.status] == "Optimal")
-        if optimal:
-            return [int(round(v.value() or 0)) for v in x], "PuLP optimal solution"
-    except (ImportError, Exception):
-        pass
-    return greedy_allocate(surplus, needs, capacities, distances), "Greedy fallback (PuLP unavailable or solver failed)"
+            high = middle
+
+    allocations = [int(ceil(low * need - 1e-10)) if need else 0 for need in effective_needs]
+    remaining = available - sum(allocations)
+    # Once the best common coverage is secured, use any remaining meals
+    # on the shortest-distance recipients first.
+    for j in sorted(range(len(needs)), key=lambda index: distances[index]):
+        extra = min(remaining, effective_needs[j] - allocations[j])
+        allocations[j] += extra
+        remaining -= extra
+        if remaining <= 0:
+            break
+    return allocations, "Max-min recipient coverage, then nearest-distance allocation"
 
 
-def allocation_summary(alloc, needs=None, distances=None):
+def allocation_summary(alloc, needs=None, distances=None, capacities=None):
     needs = list(NEEDS if needs is None else needs)
     distances = list(DISTANCES_KM if distances is None else distances)
+    capacities = list(CAPACITIES if capacities is None else capacities)
+    effective_needs = [min(max(0, int(needs[j])), max(0, int(capacities[j]))) for j in range(len(needs))]
+    coverage = [alloc[j] / effective_needs[j] for j in range(len(needs)) if effective_needs[j] > 0]
     return {"recovered": sum(alloc), "unmet": sum(max(0, needs[j] - alloc[j]) for j in range(len(needs))),
-            "distance_weighted_units": sum(alloc[j] * distances[j] for j in range(len(needs)))}
+            "distance_weighted_units": sum(alloc[j] * distances[j] for j in range(len(needs))),
+            "minimum_coverage": min(coverage) if coverage else 0.0}
